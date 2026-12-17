@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens. Dark is the default theme; .light overrides for the optional light theme. */
+:root,
+.dark {
+  --background: #101512;
+  --card: #1a211d;
+  --card-elevated: #212923;
+  --primary: #245d48;
+  --primary-hover: #2b6d55;
+  --secondary: #477c62;
+  --foreground: #f4f6f3;
+  --muted: #929b94;
+  --income: #43b581;
+  --expense: #e47777;
+  --warning: #e6ae54;
+  --border: #2a332d;
+  --input: #151b17;
+  --ring: #477c62;
+  --overlay: rgb(0 0 0 / 0.6);
+  --primary-foreground: #f4f6f3;
+  color-scheme: dark;
+}
+
+.light {
+  --background: #f4f6f3;
+  --card: #ffffff;
+  --card-elevated: #eef2ee;
+  --primary: #245d48;
+  --primary-hover: #1d4d3b;
+  --secondary: #477c62;
+  --foreground: #142019;
+  --muted: #5f6b63;
+  --income: #23885a;
+  --expense: #c24d4d;
+  --warning: #a8741f;
+  --border: #dce3dd;
+  --input: #ffffff;
+  --ring: #477c62;
+  --overlay: rgb(0 0 0 / 0.4);
+  --primary-foreground: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+    font: inherit;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+  }
+  .light input[type='date']::-webkit-calendar-picker-indicator {
+    filter: none;
+  }
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
